@@ -9,9 +9,10 @@ import {
   sendOutageReminder,
   wasReminderSent,
   markReminderSent,
+  getReminderTipIndex,
   sendPowerPoll,
-wasPollSent,
-markPollSent,
+  wasPollSent,
+  markPollSent,
 } from "./telegram.js";
 function parseTargets() {
   const raw = process.env.TARGETS;
@@ -139,7 +140,7 @@ for (const reminder of reminders) {
   "🍳 За 30 хвилин відключення. Якщо збиралися посмажити яєчню, саме час. Свічкою її не дожарити, ми перевіряли.",
   "🤗 Ще 30 хвилин зі світлом. Зазирніть до сусідів похилого віку, чи все в них готово. Разом ми й без світла дамо раду 💛"
 ];
-const randomTip = cozyTips[Math.floor(Math.random() * cozyTips.length)];
+const randomTip = cozyTips[getReminderTipIndex(target.id) % cozyTips.length];
 
   
 const reminderText = [
