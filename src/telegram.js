@@ -124,17 +124,25 @@ export function wasReminderSent(targetId, reminderId) {
   return (state.sentReminders || []).includes(reminderId);
 }
 
+export function getReminderTipIndex(targetId) {
+  const state = loadState(targetId) || {};
+  return state.reminderTipIndex || 0;
+}
+
 export function markReminderSent(targetId, reminderId) {
   const state = loadState(targetId) || {};
   const sentReminders = state.sentReminders || [];
 
-  if (!sentReminders.includes(reminderId)) {
-    sentReminders.push(reminderId);
+  if (sentReminders.includes(reminderId)) {
+    return;
   }
+
+  sentReminders.push(reminderId);
 
   saveState(targetId, {
     ...state,
     sentReminders: sentReminders.slice(-100),
+    reminderTipIndex: (state.reminderTipIndex || 0) + 1,
   });
 }
 
